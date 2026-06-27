@@ -300,8 +300,8 @@ function createRefreshActionMenu(refreshBtn) {
     });
     animateMotion(settingsButton, settingsMotion, {
       opacity: 1,
-      x: 15,
-      y: -31,
+      x: 16,
+      y: -33,
       scale: 1,
       duration: 0.32,
       ease: "back.out(1.7)",

@@ -206,39 +206,38 @@
   width: 100%;
   height: 100%;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
-  background:
-    radial-gradient(circle at center, transparent 0 29px, rgba(64, 68, 78, 0.9) 30px),
-    conic-gradient(
-      from -30deg,
-      rgba(116, 122, 137, 0.95) 0deg 58deg,
-      rgba(214, 219, 229, 0.42) 58deg 60deg,
-      rgba(90, 96, 111, 0.96) 60deg 118deg,
-      rgba(214, 219, 229, 0.42) 118deg 120deg,
-      rgba(76, 82, 96, 0.94) 120deg 178deg,
-      rgba(214, 219, 229, 0.42) 178deg 180deg,
-      rgba(68, 74, 88, 0.94) 180deg 238deg,
-      rgba(214, 219, 229, 0.42) 238deg 240deg,
-      rgba(58, 64, 78, 0.96) 240deg 298deg,
-      rgba(214, 219, 229, 0.42) 298deg 300deg,
-      rgba(86, 92, 106, 0.94) 300deg 358deg,
-      rgba(214, 219, 229, 0.42) 358deg 360deg
-    );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -12px 24px rgba(22, 25, 32, 0.28),
-    0 14px 28px rgba(20, 24, 32, 0.34);
-  backdrop-filter: blur(14px);
+  background: transparent;
+  filter: drop-shadow(0 12px 22px rgba(16, 20, 28, 0.38));
   pointer-events: auto;
 }
 
 .gcx-radial-surface::before {
   position: absolute;
-  inset: 30px;
+  inset: 0;
   border-radius: 50%;
-  background: rgba(236, 239, 247, 0.88);
+  background:
+    radial-gradient(circle at 34% 18%, rgba(255, 255, 255, 0.18), transparent 26px),
+    conic-gradient(
+      from -30deg,
+      rgba(32, 48, 64, 0.98) 0deg 58deg,
+      rgba(226, 232, 240, 0.46) 58deg 60deg,
+      rgba(22, 143, 218, 0.92) 60deg 118deg,
+      rgba(226, 232, 240, 0.46) 118deg 120deg,
+      rgba(70, 76, 88, 0.96) 120deg 178deg,
+      rgba(226, 232, 240, 0.42) 178deg 180deg,
+      rgba(82, 88, 100, 0.94) 180deg 238deg,
+      rgba(226, 232, 240, 0.42) 238deg 240deg,
+      rgba(58, 64, 76, 0.96) 240deg 298deg,
+      rgba(226, 232, 240, 0.42) 298deg 300deg,
+      rgba(74, 80, 92, 0.95) 300deg 358deg,
+      rgba(226, 232, 240, 0.46) 358deg 360deg
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -10px 20px rgba(11, 15, 23, 0.28);
   content: "";
+  mask: radial-gradient(circle at center, transparent 0 29px, #000 30px);
   pointer-events: none;
 }
 
@@ -248,18 +247,19 @@
   left: 50%;
   top: 50%;
   display: inline-flex;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 999px;
   border: none;
   align-items: center;
   justify-content: center;
+  z-index: 1;
 }
 
 .gcx-radial-action {
   background: transparent;
-  color: rgba(245, 248, 252, 0.9);
-  transform: translate(15px, -31px);
+  color: rgba(248, 251, 255, 0.96);
+  transform: translate(16px, -33px);
   filter: drop-shadow(0 2px 5px rgba(12, 16, 22, 0.42));
   cursor: pointer;
   pointer-events: auto;
@@ -271,34 +271,34 @@
 }
 
 .gcx-radial-empty-slot::before {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: currentColor;
   box-shadow:
-    0 0 0 4px rgba(244, 247, 252, 0.07),
+    0 0 0 4px rgba(244, 247, 252, 0.05),
     0 0 8px rgba(255, 255, 255, 0.12);
   content: "";
 }
 
 .gcx-radial-slot-1 {
-  transform: translate(-14px, -48px);
+  transform: translate(-15px, -50px);
 }
 
 .gcx-radial-slot-2 {
-  transform: translate(15px, 3px);
+  transform: translate(16px, 2px);
 }
 
 .gcx-radial-slot-3 {
-  transform: translate(-14px, 20px);
+  transform: translate(-15px, 19px);
 }
 
 .gcx-radial-slot-4 {
-  transform: translate(-43px, 3px);
+  transform: translate(-46px, 2px);
 }
 
 .gcx-radial-slot-5 {
-  transform: translate(-43px, -31px);
+  transform: translate(-46px, -33px);
 }
 
 .gcx-radial-action:hover,
@@ -309,8 +309,8 @@
 }
 
 .gcx-radial-action .settings-icon {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .gcx-settings-panel {
