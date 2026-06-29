@@ -20,7 +20,7 @@ import {
 import { getExtensionURL } from "../utils.js";
 
 export let topbarInput = null;
-const RADIAL_MENU_HOVER_DELAY_MS = 1000;
+const REFRESH_MENU_HOVER_DELAY_MS = 250;
 
 function applyMotionStyle(element, state) {
   if (!element?.style) return;
@@ -243,68 +243,100 @@ function createSettingsPanel() {
   return panel;
 }
 
+function createRefreshMenuRow({ className, label, help, icon, ariaLabel }) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.classList.add("gcx-refresh-menu-row", className);
+  button.setAttribute("aria-label", ariaLabel);
+
+  const iconWrap = document.createElement("span");
+  iconWrap.classList.add("gcx-refresh-menu-icon");
+  iconWrap.appendChild(icon);
+
+  const copy = document.createElement("span");
+  copy.classList.add("gcx-refresh-menu-copy");
+
+  const labelNode = document.createElement("span");
+  labelNode.classList.add("gcx-refresh-menu-label");
+  labelNode.textContent = label;
+
+  const helpNode = document.createElement("span");
+  helpNode.classList.add("gcx-refresh-menu-help");
+  helpNode.textContent = help;
+
+  copy.append(labelNode, helpNode);
+  button.append(iconWrap, copy);
+  return button;
+}
+
 function createRefreshActionMenu(refreshBtn) {
   const actionWrap = document.createElement("div");
   actionWrap.classList.add("gcx-refresh-action-wrap");
 
-  const hoverBridge = document.createElement("div");
-  hoverBridge.classList.add("gcx-radial-hover-bridge");
+  const refreshMenu = document.createElement("div");
+  refreshMenu.classList.add("gcx-refresh-menu");
+  refreshMenu.setAttribute("aria-hidden", "true");
 
-  const radialMenu = document.createElement("div");
-  radialMenu.classList.add("gcx-radial-menu");
-  radialMenu.setAttribute("aria-hidden", "true");
+  const settingsRow = createRefreshMenuRow({
+    className: "gcx-refresh-menu-settings",
+    label: "検索設定",
+    help: "APIモードとデータ管理",
+    icon: ensureSettingsSVG(),
+    ariaLabel: "設定を開く",
+  });
 
-  const radialSurface = document.createElement("div");
-  radialSurface.classList.add("gcx-radial-surface");
+  const header = document.createElement("div");
+  header.classList.add("gcx-refresh-menu-header");
+  const headerTitle = document.createElement("span");
+  headerTitle.classList.add("gcx-refresh-menu-title");
+  headerTitle.textContent = "検索データ";
+  const statusChip = document.createElement("span");
+  statusChip.classList.add("gcx-refresh-menu-chip");
+  statusChip.textContent = "最新";
+  header.append(headerTitle, statusChip);
 
-  const settingsButton = document.createElement("button");
-  settingsButton.type = "button";
-  settingsButton.classList.add("gcx-radial-action", "gcx-radial-settings");
-  settingsButton.title = "設定";
-  settingsButton.setAttribute("aria-label", "設定を開く");
-  settingsButton.appendChild(ensureSettingsSVG());
+  const refreshAction = createRefreshMenuRow({
+    className: "gcx-refresh-menu-sync",
+    label: "再同期する",
+    help: "課題と投稿を更新",
+    icon: ensureReloadSVG(),
+    ariaLabel: "検索データを再同期する",
+  });
 
-  for (let i = 0; i < 5; i += 1) {
-    const emptySlot = document.createElement("span");
-    emptySlot.classList.add("gcx-radial-empty-slot", `gcx-radial-slot-${i + 1}`);
-    emptySlot.setAttribute("aria-hidden", "true");
-    radialSurface.appendChild(emptySlot);
-  }
-  radialSurface.appendChild(settingsButton);
+  const errorRow = document.createElement("div");
+  errorRow.classList.add("gcx-refresh-menu-error");
+  errorRow.setAttribute("role", "status");
+  const errorIcon = document.createElement("span");
+  errorIcon.classList.add("gcx-refresh-menu-error-icon");
+  errorIcon.appendChild(ensureErrorSVG());
+  const errorText = document.createElement("span");
+  errorText.textContent = "更新に失敗しました";
+  errorRow.append(errorIcon, errorText);
 
   const settingsPanel = createSettingsPanel();
-  radialMenu.appendChild(radialSurface);
-  actionWrap.append(refreshBtn, hoverBridge, radialMenu, settingsPanel);
+  refreshMenu.append(header, refreshAction, settingsRow, errorRow);
+  actionWrap.append(refreshBtn, refreshMenu, settingsPanel);
 
   let hoverTimerId = null;
   let closeTimerId = null;
   let isMenuOpen = false;
-  const menuMotion = createMotionState(radialMenu, { opacity: 0, scale: 0.7 });
-  const settingsMotion = createMotionState(settingsButton, {
+  const menuMotion = createMotionState(refreshMenu, {
     opacity: 0,
-    x: 0,
-    y: 0,
-    scale: 0.65,
+    y: -6,
+    scale: 0.98,
   });
 
   const openMenu = () => {
     if (isMenuOpen) return;
     isMenuOpen = true;
-    actionWrap.classList.add("is-radial-open");
-    radialMenu.setAttribute("aria-hidden", "false");
-    animateMotion(radialMenu, menuMotion, {
+    actionWrap.classList.add("is-refresh-menu-open");
+    refreshMenu.setAttribute("aria-hidden", "false");
+    animateMotion(refreshMenu, menuMotion, {
       opacity: 1,
+      y: 0,
       scale: 1,
-      duration: 0.18,
+      duration: 0.2,
       ease: "power2.out",
-    });
-    animateMotion(settingsButton, settingsMotion, {
-      opacity: 1,
-      x: 16,
-      y: -33,
-      scale: 1,
-      duration: 0.32,
-      ease: "back.out(1.7)",
     });
   };
 
@@ -319,20 +351,13 @@ function createRefreshActionMenu(refreshBtn) {
     }
     if (!isMenuOpen || !settingsPanel.hidden) return;
     isMenuOpen = false;
-    actionWrap.classList.remove("is-radial-open");
-    radialMenu.setAttribute("aria-hidden", "true");
-    animateMotion(settingsButton, settingsMotion, {
+    actionWrap.classList.remove("is-refresh-menu-open");
+    refreshMenu.setAttribute("aria-hidden", "true");
+    animateMotion(refreshMenu, menuMotion, {
       opacity: 0,
-      x: 0,
-      y: 0,
-      scale: 0.65,
-      duration: 0.18,
-      ease: "power2.in",
-    });
-    animateMotion(radialMenu, menuMotion, {
-      opacity: 0,
-      scale: 0.7,
-      duration: 0.18,
+      y: -6,
+      scale: 0.98,
+      duration: 0.14,
       ease: "power2.in",
     });
   };
@@ -352,7 +377,7 @@ function createRefreshActionMenu(refreshBtn) {
       clearTimeout(closeTimerId);
       closeTimerId = null;
     }
-    hoverTimerId = window.setTimeout(openMenu, RADIAL_MENU_HOVER_DELAY_MS);
+    hoverTimerId = window.setTimeout(openMenu, REFRESH_MENU_HOVER_DELAY_MS);
   });
   actionWrap.addEventListener("pointerleave", scheduleCloseMenu);
   actionWrap.addEventListener("focusin", openMenu);
@@ -370,9 +395,13 @@ function createRefreshActionMenu(refreshBtn) {
     }
   });
 
-  settingsButton.addEventListener("click", (event) => {
+  settingsRow.addEventListener("click", (event) => {
     event.stopPropagation();
     openSettingsPanel(settingsPanel);
+  });
+  refreshAction.addEventListener("click", (event) => {
+    event.stopPropagation();
+    refreshBtn.click();
   });
 
   return actionWrap;

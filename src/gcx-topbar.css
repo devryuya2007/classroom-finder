@@ -119,22 +119,6 @@
   overflow: visible;
 }
 
-.gcx-radial-hover-bridge {
-  position: absolute;
-  left: 50%;
-  bottom: 50%;
-  width: 124px;
-  height: 124px;
-  border-radius: 50%;
-  background: transparent;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.gcx-refresh-action-wrap.is-radial-open .gcx-radial-hover-bridge {
-  pointer-events: auto;
-}
-
 .gcx-refresh-btn {
   display: inline-flex;
   justify-self: stretch; /* 列幅いっぱいに */
@@ -191,126 +175,213 @@
   cursor: default;
 }
 
-.gcx-radial-menu {
+.gcx-refresh-menu {
   position: absolute;
-  left: calc(50% - 52px);
-  top: calc(50% - 52px);
-  width: 104px;
-  height: 104px;
-  pointer-events: auto;
-  z-index: 2;
-}
-
-.gcx-radial-surface {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border-radius: 50%;
-  background: transparent;
-  filter: drop-shadow(0 12px 22px rgba(16, 20, 28, 0.38));
-  pointer-events: auto;
-}
-
-.gcx-radial-surface::before {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 18%, rgba(255, 255, 255, 0.18), transparent 26px),
-    conic-gradient(
-      from -30deg,
-      rgba(32, 48, 64, 0.98) 0deg 58deg,
-      rgba(226, 232, 240, 0.46) 58deg 60deg,
-      rgba(22, 143, 218, 0.92) 60deg 118deg,
-      rgba(226, 232, 240, 0.46) 118deg 120deg,
-      rgba(70, 76, 88, 0.96) 120deg 178deg,
-      rgba(226, 232, 240, 0.42) 178deg 180deg,
-      rgba(82, 88, 100, 0.94) 180deg 238deg,
-      rgba(226, 232, 240, 0.42) 238deg 240deg,
-      rgba(58, 64, 76, 0.96) 240deg 298deg,
-      rgba(226, 232, 240, 0.42) 298deg 300deg,
-      rgba(74, 80, 92, 0.95) 300deg 358deg,
-      rgba(226, 232, 240, 0.46) 358deg 360deg
-    );
+  top: calc(100% + 10px);
+  right: -4px;
+  display: flex;
+  width: min(276px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid rgba(218, 220, 224, 0.92);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.98);
+  color: #202124;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -10px 20px rgba(11, 15, 23, 0.28);
-  content: "";
-  mask: radial-gradient(circle at center, transparent 0 29px, #000 30px);
-  pointer-events: none;
+    0 1px 2px rgba(60, 64, 67, 0.18),
+    0 10px 28px rgba(60, 64, 67, 0.18);
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: auto;
+  z-index: 4;
+  backdrop-filter: blur(8px);
 }
 
-.gcx-radial-action,
-.gcx-radial-empty-slot {
+.gcx-refresh-menu::before {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  top: -6px;
+  right: 15px;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid rgba(218, 220, 224, 0.92);
+  border-left: 1px solid rgba(218, 220, 224, 0.92);
+  background: rgba(255, 255, 255, 0.98);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.gcx-refresh-menu-header {
+  display: flex;
+  min-height: 30px;
+  padding: 4px 6px 6px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gcx-refresh-menu-title {
+  color: #3c4043;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.gcx-refresh-menu-chip {
+  display: inline-flex;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgba(26, 115, 232, 0.18);
+  border-radius: 999px;
+  align-items: center;
+  color: #1967d2;
+  background: rgba(26, 115, 232, 0.08);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.gcx-refresh-btn.is-spinning + .gcx-refresh-menu .gcx-refresh-menu-chip {
+  color: #3c4043;
+  border-color: rgba(95, 99, 104, 0.18);
+  background: rgba(95, 99, 104, 0.08);
+}
+
+.gcx-refresh-btn.is-spinning + .gcx-refresh-menu .gcx-refresh-menu-chip::before {
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border: 1.5px solid rgba(26, 115, 232, 0.25);
+  border-top-color: #1a73e8;
+  border-radius: 999px;
+  content: "";
+  animation: gcx-spin 0.9s linear infinite;
+}
+
+.gcx-refresh-btn.is-spinning + .gcx-refresh-menu .gcx-refresh-menu-chip {
+  font-size: 0;
+}
+
+.gcx-refresh-btn.is-spinning + .gcx-refresh-menu .gcx-refresh-menu-chip::after {
+  font-size: 11px;
+  content: "更新中";
+}
+
+.gcx-refresh-menu-row {
+  display: grid;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  grid-template-columns: 30px 1fr;
+  align-items: center;
+  column-gap: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gcx-refresh-menu-row:hover,
+.gcx-refresh-menu-row:focus-visible {
+  background: #f1f3f4;
+  outline: none;
+}
+
+.gcx-refresh-menu-row:active {
+  background: #e8f0fe;
+}
+
+.gcx-refresh-menu-icon {
   display: inline-flex;
   width: 30px;
   height: 30px;
   border-radius: 999px;
-  border: none;
   align-items: center;
   justify-content: center;
-  z-index: 1;
+  color: #1a73e8;
+  background: rgba(26, 115, 232, 0.08);
 }
 
-.gcx-radial-action {
-  background: transparent;
-  color: rgba(248, 251, 255, 0.96);
-  transform: translate(16px, -33px);
-  filter: drop-shadow(0 2px 5px rgba(12, 16, 22, 0.42));
-  cursor: pointer;
-  pointer-events: auto;
+.gcx-refresh-menu-icon .icon-svg {
+  width: 15px;
+  height: 15px;
+  color: currentColor;
 }
 
-.gcx-radial-empty-slot {
-  background: transparent;
-  color: rgba(244, 247, 252, 0.66);
+.gcx-refresh-menu-icon .icon-svg path {
+  fill: currentColor;
 }
 
-.gcx-radial-empty-slot::before {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow:
-    0 0 0 4px rgba(244, 247, 252, 0.05),
-    0 0 8px rgba(255, 255, 255, 0.12);
-  content: "";
+.gcx-refresh-menu-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.gcx-radial-slot-1 {
-  transform: translate(-15px, -50px);
+.gcx-refresh-menu-label {
+  color: #202124;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
 }
 
-.gcx-radial-slot-2 {
-  transform: translate(16px, 2px);
+.gcx-refresh-menu-help {
+  color: #5f6368;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.25;
 }
 
-.gcx-radial-slot-3 {
-  transform: translate(-15px, 19px);
+.gcx-refresh-menu-error {
+  display: none;
+  min-height: 34px;
+  margin-top: 4px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  align-items: center;
+  gap: 8px;
+  color: #8c4b00;
+  background: #fef7e0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
-.gcx-radial-slot-4 {
-  transform: translate(-46px, 2px);
+.gcx-refresh-btn.is-error + .gcx-refresh-menu .gcx-refresh-menu-chip {
+  color: #8c4b00;
+  border-color: rgba(251, 188, 4, 0.42);
+  background: #fef7e0;
 }
 
-.gcx-radial-slot-5 {
-  transform: translate(-46px, -33px);
+.gcx-refresh-btn.is-error + .gcx-refresh-menu .gcx-refresh-menu-chip {
+  font-size: 0;
 }
 
-.gcx-radial-action:hover,
-.gcx-radial-action:focus-visible {
-  background: transparent;
-  outline: none;
-  filter: drop-shadow(0 3px 7px rgba(12, 16, 22, 0.5));
+.gcx-refresh-btn.is-error + .gcx-refresh-menu .gcx-refresh-menu-chip::after {
+  font-size: 11px;
+  content: "注意";
 }
 
-.gcx-radial-action .settings-icon {
-  width: 18px;
-  height: 18px;
+.gcx-refresh-btn.is-error + .gcx-refresh-menu .gcx-refresh-menu-error {
+  display: flex;
+}
+
+.gcx-refresh-menu-error-icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.gcx-refresh-menu-error-icon .error-icon-svg {
+  width: 16px;
+  height: 16px;
 }
 
 .gcx-settings-panel {
