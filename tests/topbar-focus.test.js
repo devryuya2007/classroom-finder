@@ -181,7 +181,7 @@ test("トップバー生成時に検索欄へ自動フォーカスしない", ()
   }
 });
 
-test("リロードボタンには設定用の円形メニュー入口が付く", () => {
+test("リロードボタンには検索データ用のユーティリティメニューが付く", () => {
   const previousDocument = globalThis.document;
   const fakeDocument = createFakeDocument();
   globalThis.document = fakeDocument;
@@ -192,23 +192,26 @@ test("リロードボタンには設定用の円形メニュー入口が付く",
 
     const actionWrap = topbar.querySelector(".gcx-refresh-action-wrap");
     const refreshButton = topbar.querySelector(".gcx-refresh-btn");
-    const radialMenu = topbar.querySelector(".gcx-radial-menu");
-    const radialSurface = topbar.querySelector(".gcx-radial-surface");
-    const hoverBridge = topbar.querySelector(".gcx-radial-hover-bridge");
-    const settingsButton = topbar.querySelector(".gcx-radial-settings");
-    const emptySlot = topbar.querySelector(".gcx-radial-empty-slot");
+    const refreshMenu = topbar.querySelector(".gcx-refresh-menu");
+    const menuHeader = topbar.querySelector(".gcx-refresh-menu-header");
+    const statusChip = topbar.querySelector(".gcx-refresh-menu-chip");
+    const syncButton = topbar.querySelector(".gcx-refresh-menu-sync");
+    const settingsButton = topbar.querySelector(".gcx-refresh-menu-settings");
+    const errorRow = topbar.querySelector(".gcx-refresh-menu-error");
     const settingsPanel = topbar.querySelector(".gcx-settings-panel");
 
     assert.ok(actionWrap, "リロード操作用のラッパーが生成されること");
     assert.ok(refreshButton, "既存のリロードボタンが残ること");
-    assert.ok(hoverBridge, "円形メニューへ移動するためのホバー範囲が生成されること");
-    assert.ok(radialMenu, "円形メニューが生成されること");
-    assert.ok(radialSurface, "円環メニューの背景が生成されること");
-    assert.ok(emptySlot, "未使用アイコン枠が生成されること");
-    assert.ok(settingsButton, "設定ボタンが生成されること");
+    assert.ok(refreshMenu, "ユーティリティメニューが生成されること");
+    assert.ok(menuHeader, "検索データ見出しが生成されること");
+    assert.ok(statusChip, "同期状態チップが生成されること");
+    assert.ok(syncButton, "再同期ボタンが生成されること");
+    assert.ok(settingsButton, "設定行が生成されること");
+    assert.ok(errorRow, "更新失敗時の表示枠が生成されること");
     assert.ok(settingsPanel, "設定パネルが生成されること");
+    assert.equal(syncButton.getAttribute("aria-label"), "検索データを再同期する");
     assert.equal(settingsButton.getAttribute("aria-label"), "設定を開く");
-    assert.equal(radialMenu.getAttribute("aria-hidden"), "true");
+    assert.equal(refreshMenu.getAttribute("aria-hidden"), "true");
   } finally {
     globalThis.document = previousDocument;
   }
