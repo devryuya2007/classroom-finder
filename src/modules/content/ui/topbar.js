@@ -21,6 +21,14 @@ import { getExtensionURL } from "../utils.js";
 
 export let topbarInput = null;
 const REFRESH_MENU_HOVER_DELAY_MS = 250;
+const TOPBAR_HOST_ID = `${TOPBAR_ID}-host`;
+const CLASSROOM_MAIN_SELECTORS = [
+  "main",
+  '[role="main"]',
+  "[data-main-content]",
+  ".YVvGBb",
+  ".T4LgNb",
+];
 
 function applyMotionStyle(element, state) {
   if (!element?.style) return;
@@ -433,6 +441,81 @@ function clearSuggestions(container) {
   }
 }
 
+function isUsableClassroomHostCandidate(element) {
+  if (!element || element.id === TOPBAR_ID || element.id === TOPBAR_HOST_ID) {
+    return false;
+  }
+  if (typeof element.contains === "function" && element.contains(document.getElementById(TOPBAR_ID))) {
+    return false;
+  }
+
+  const rect =
+    typeof element.getBoundingClientRect === "function"
+      ? element.getBoundingClientRect()
+      : { width: 1, height: 1 };
+  if (rect.width <= 0 || rect.height <= 0) {
+    return false;
+  }
+
+  if (typeof window !== "undefined" && typeof window.getComputedStyle === "function") {
+    const style = window.getComputedStyle(element);
+    if (style.display === "none" || style.visibility === "hidden") {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function findClassroomSearchHostAnchor() {
+  if (!document.body) return null;
+
+  for (const selector of CLASSROOM_MAIN_SELECTORS) {
+    let candidate = null;
+    try {
+      candidate = document.querySelector(selector);
+    } catch {
+      continue;
+    }
+    if (isUsableClassroomHostCandidate(candidate)) {
+      return {
+        parent: candidate,
+        before: candidate.firstElementChild || null,
+        placement: "main-start",
+      };
+    }
+  }
+
+  return {
+    parent: document.body,
+    before: document.body.firstElementChild || null,
+    placement: "body-fallback",
+  };
+}
+
+export function ensureTopbarHost() {
+  const anchor = findClassroomSearchHostAnchor();
+  if (!anchor?.parent) return null;
+
+  let host = document.getElementById(TOPBAR_HOST_ID);
+  if (!host) {
+    host = document.createElement("div");
+    host.id = TOPBAR_HOST_ID;
+    host.classList.add("gcx-topbar-host");
+  }
+
+  host.dataset.placement = anchor.placement;
+  host.classList.toggle("is-body-fallback", anchor.placement === "body-fallback");
+
+  const isAlreadyPlaced =
+    host.parentNode === anchor.parent && (anchor.before === host || host.nextSibling === anchor.before);
+  if (!isAlreadyPlaced) {
+    anchor.parent.insertBefore(host, anchor.before);
+  }
+
+  return host;
+}
+
 export class TopbarFocusController {
   constructor(wrapElement, inputElement, suggestionsElement) {
     this.wrap = wrapElement;
@@ -595,10 +678,15 @@ export function ensureTopbar(handlers) {
   if (!document.body) return null;
 
   let topbar = document.getElementById(TOPBAR_ID);
+  const host = ensureTopbarHost();
+  if (!host) return topbar;
+
   if (!topbar) {
     topbar = createTopbar(handlers);
     topbar.id = TOPBAR_ID;
-    document.body.appendChild(topbar);
+  }
+  if (topbar.parentNode !== host) {
+    host.replaceChildren(topbar);
   }
   return topbar;
 }

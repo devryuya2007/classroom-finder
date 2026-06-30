@@ -2,22 +2,32 @@
 
 @charset "UTF-8";
 
+.gcx-topbar-host {
+  display: flex;
+  width: 100%;
+  padding: 10px 24px 8px;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.gcx-topbar-host.is-body-fallback {
+  padding-top: 16px;
+}
+
 .gcx-topbar {
-  position: fixed;
-  top: 59px;
-  left: 68%;
-  transform: translateX(-50%);
+  position: relative;
   --gcx-side-col: 32px; /* 1列目と3列目の幅を揃える */
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
-  width: clamp(240px, 38vw, 420px);
+  width: min(100%, 420px);
   padding: 6px 10px;
   background: #fff;
   border: 1px solid rgba(95, 99, 104, 0.28);
   border-radius: 18px;
-  z-index: 1000;
+  z-index: 20;
   transition:
     border-color 0.2s ease,
     border 0.2s ease,
@@ -629,8 +639,11 @@
 }
 
 @media (max-width: 600px) {
+  .gcx-topbar-host {
+    padding: 8px 16px;
+  }
+
   .gcx-topbar {
-    top: 12px;
-    width: calc(100vw - 32px);
+    width: 100%;
   }
 }
