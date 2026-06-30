@@ -1,6 +1,6 @@
 import nodeTest from "node:test";
 import assert from "node:assert/strict";
-import { createTopbar } from "../src/modules/content/ui/topbar.js";
+import { createTopbar, ensureTopbarHost } from "../src/modules/content/ui/topbar.js";
 import { TOPBAR_INPUT } from "../src/modules/content/constants.js";
 
 const test = globalThis.test ?? nodeTest;
@@ -20,6 +20,16 @@ class FakeClassList {
 
   contains(name) {
     return this.values.has(name);
+  }
+
+  toggle(name, force) {
+    const shouldAdd = force ?? !this.values.has(name);
+    if (shouldAdd) {
+      this.values.add(name);
+    } else {
+      this.values.delete(name);
+    }
+    return shouldAdd;
   }
 }
 
@@ -57,6 +67,9 @@ class FakeElement {
   }
 
   appendChild(child) {
+    if (child.parentNode) {
+      child.parentNode.removeChild(child);
+    }
     child.parentNode = this;
     this.children.push(child);
     return child;
@@ -77,6 +90,20 @@ class FakeElement {
     if (index >= 0) {
       this.children.splice(index, 1);
       child.parentNode = null;
+    }
+    return child;
+  }
+
+  insertBefore(child, before) {
+    if (child.parentNode) {
+      child.parentNode.removeChild(child);
+    }
+    child.parentNode = this;
+    const index = before ? this.children.indexOf(before) : -1;
+    if (index >= 0) {
+      this.children.splice(index, 0, child);
+    } else {
+      this.children.push(child);
     }
     return child;
   }
@@ -113,7 +140,23 @@ class FakeElement {
     return this.children.some((child) => child.contains?.(target));
   }
 
+  get firstElementChild() {
+    return this.children[0] ?? null;
+  }
+
+  get nextSibling() {
+    if (!this.parentNode) return null;
+    const index = this.parentNode.children.indexOf(this);
+    return index >= 0 ? this.parentNode.children[index + 1] || null : null;
+  }
+
   querySelector(selector) {
+    if (selector === "main") {
+      return this.find((node) => node.tagName === "MAIN");
+    }
+    if (selector === '[role="main"]') {
+      return this.find((node) => node.getAttribute?.("role") === "main");
+    }
     if (selector.startsWith(".")) {
       const className = selector.slice(1);
       return this.find((node) => node.classList?.contains(className));
@@ -212,6 +255,33 @@ test("リロードボタンには検索データ用のユーティリティメ�
     assert.equal(syncButton.getAttribute("aria-label"), "検索データを再同期する");
     assert.equal(settingsButton.getAttribute("aria-label"), "設定を開く");
     assert.equal(refreshMenu.getAttribute("aria-hidden"), "true");
+  } finally {
+    globalThis.document = previousDocument;
+  }
+});
+
+test("トップバーはClassroomのmain領域先頭へ通常フローで挿入される", () => {
+  const previousDocument = globalThis.document;
+  const fakeDocument = createFakeDocument();
+  globalThis.document = fakeDocument;
+
+  try {
+    const main = fakeDocument.createElement("main");
+    const classroomContent = fakeDocument.createElement("section");
+    main.appendChild(classroomContent);
+    fakeDocument.body.appendChild(main);
+
+    const host = ensureTopbarHost();
+
+    assert.ok(host, "検索バー用ホストが生成されること");
+    assert.equal(host.parentNode, main);
+    assert.equal(main.children[0], host);
+    assert.equal(main.children[1], classroomContent);
+    assert.equal(host.dataset.placement, "main-start");
+
+    ensureTopbarHost();
+    assert.equal(main.children[0], host);
+    assert.equal(main.children[1], classroomContent);
   } finally {
     globalThis.document = previousDocument;
   }
