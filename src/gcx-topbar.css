@@ -15,6 +15,15 @@
   padding-top: 16px;
 }
 
+.gcx-topbar-host.is-body-fallback .gcx-topbar {
+  position: fixed;
+  top: 59px;
+  left: 68%;
+  width: clamp(240px, 38vw, 420px);
+  transform: translateX(-50%);
+  z-index: 1000;
+}
+
 .gcx-topbar {
   position: relative;
   --gcx-side-col: 32px; /* 1列目と3列目の幅を揃える */
@@ -645,5 +654,12 @@
 
   .gcx-topbar {
     width: 100%;
+  }
+
+  .gcx-topbar-host.is-body-fallback .gcx-topbar {
+    top: 12px;
+    left: 16px;
+    width: calc(100vw - 32px);
+    transform: none;
   }
 }

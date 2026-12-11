@@ -279,9 +279,14 @@ test("トップバーはClassroomのmain領域先頭へ通常フローで挿入�
     assert.equal(main.children[1], classroomContent);
     assert.equal(host.dataset.placement, "main-start");
 
+    const topbar = fakeDocument.createElement("div");
+    topbar.id = "gcx-topbar-overlay";
+    host.appendChild(topbar);
+
     ensureTopbarHost();
     assert.equal(main.children[0], host);
     assert.equal(main.children[1], classroomContent);
+    assert.equal(host.dataset.placement, "main-start");
   } finally {
     globalThis.document = previousDocument;
   }

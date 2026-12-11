@@ -445,7 +445,8 @@ function isUsableClassroomHostCandidate(element) {
   if (!element || element.id === TOPBAR_ID || element.id === TOPBAR_HOST_ID) {
     return false;
   }
-  if (typeof element.contains === "function" && element.contains(document.getElementById(TOPBAR_ID))) {
+  const currentTopbar = document.getElementById(TOPBAR_ID);
+  if (currentTopbar && typeof currentTopbar.contains === "function" && currentTopbar.contains(element)) {
     return false;
   }
 
