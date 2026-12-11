@@ -1,0 +1,732 @@
+{
+  "url": "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fclassroom.google.com%2F&dsh=S1291870819%3A1782881266821631&emr=1&followup=https%3A%2F%2Fclassroom.google.com%2F&passive=1209600&service=classroom&flowName=WebLiteSignIn&flowEntry=ServiceLogin&ifkv=AcDsRvzn_A1Nj1YVdP1_ZH9i6HJREuhKDCNONeEc1tISJ72oFWHi1JqShUMWcXNul_FjuG0k7mlHUw",
+  "title": "Sign in - Google Accounts",
+  "viewport": {
+    "width": 1440,
+    "height": 1000,
+    "scrollY": 0
+  },
+  "topbar": null,
+  "topbarHost": null,
+  "selected": [
+    {
+      "selector": "header",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "[role=\"banner\"]",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "[role=\"navigation\"]",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "main",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "[role=\"main\"]",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "[aria-label*=\"メイン\"]",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "[aria-label*=\"Main\"]",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "[aria-label*=\"ストリーム\"]",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "[aria-label*=\"Stream\"]",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "div[role=\"tabpanel\"]",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "div[role=\"list\"]",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "ol",
+      "count": 0,
+      "elements": []
+    },
+    {
+      "selector": "section",
+      "count": 1,
+      "elements": [
+        {
+          "path": "div.mZyBv > div.qtaP8b > div.EQIoSc > div.Otrqwd > form.dWbYgb > div.iEhbme > section.aN1Vld",
+          "tag": "section",
+          "id": "",
+          "className": "aN1Vld ",
+          "role": "",
+          "ariaLabel": "",
+          "text": "Email or phone Forgot email?",
+          "rect": {
+            "x": 536,
+            "y": 456,
+            "width": 368,
+            "height": 88,
+            "top": 456,
+            "bottom": 544
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "margin": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "zIndex": "auto",
+            "maxWidth": "none",
+            "boxSizing": "border-box"
+          },
+          "childCount": 1,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "topVisibleBlocks": [
+    {
+      "path": "html > body > div.BDEI9.SHHaAe.vYJrSe",
+      "tag": "div",
+      "id": "",
+      "className": "BDEI9 SHHaAe vYJrSe LZgQXe",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Sign in with your Google Account. This account will be available to other Google apps in the browser. Email or phone Forgot email? Not your computer? Use a priv",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000,
+        "top": 0,
+        "bottom": 1000
+      },
+      "style": {
+        "display": "flex",
+        "position": "relative",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 2,
+      "visible": true
+    },
+    {
+      "path": "html > body > div.BDEI9.SHHaAe.vYJrSe > div.yamFqe",
+      "tag": "div",
+      "id": "",
+      "className": "yamFqe",
+      "role": "",
+      "ariaLabel": "",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000,
+        "top": 0,
+        "bottom": 1000
+      },
+      "style": {
+        "display": "block",
+        "position": "absolute",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "hidden",
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 0,
+      "visible": true
+    },
+    {
+      "path": "html > body > div.BDEI9.SHHaAe.vYJrSe > div.Ha17qf",
+      "tag": "div",
+      "id": "",
+      "className": "Ha17qf",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Sign in with your Google Account. This account will be available to other Google apps in the browser. Email or phone Forgot email? Not your computer? Use a priv",
+      "rect": {
+        "x": 495,
+        "y": 247,
+        "width": 450,
+        "height": 506,
+        "top": 247,
+        "bottom": 753
+      },
+      "style": {
+        "display": "block",
+        "position": "relative",
+        "padding": "0px",
+        "margin": "0px 495px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "100%",
+        "boxSizing": "border-box"
+      },
+      "childCount": 4,
+      "visible": true
+    },
+    {
+      "path": "html > body > div.BDEI9.SHHaAe.vYJrSe > div.Ha17qf > div.Or16q",
+      "tag": "div",
+      "id": "",
+      "className": "Or16q",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Sign in with your Google Account. This account will be available to other Google apps in the browser. Email or phone Forgot email? Not your computer? Use a priv",
+      "rect": {
+        "x": 496,
+        "y": 248,
+        "width": 448,
+        "height": 504,
+        "top": 248,
+        "bottom": 752
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "48px 40px 36px",
+        "margin": "0px",
+        "overflow": "hidden auto",
+        "overflowX": "hidden",
+        "overflowY": "auto",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 1,
+      "visible": true
+    },
+    {
+      "path": "html > body > div.BDEI9.SHHaAe.vYJrSe > div.Ha17qf > div.Or16q > div.NQ84Xd",
+      "tag": "div",
+      "id": "",
+      "className": "NQ84Xd",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Sign in with your Google Account. This account will be available to other Google apps in the browser. Email or phone Forgot email? Not your computer? Use a priv",
+      "rect": {
+        "x": 536,
+        "y": 296,
+        "width": 368,
+        "height": 436,
+        "top": 296,
+        "bottom": 732
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 2,
+      "visible": true
+    },
+    {
+      "path": "html > body > div.BDEI9.SHHaAe.vYJrSe > div.Ha17qf > div.Or16q > div.NQ84Xd > div.mZyBv",
+      "tag": "div",
+      "id": "",
+      "className": "mZyBv",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Sign in with your Google Account. This account will be available to other Google apps in the browser. Email or phone Forgot email? Not your computer? Use a priv",
+      "rect": {
+        "x": 536,
+        "y": 296,
+        "width": 368,
+        "height": 436,
+        "top": 296,
+        "bottom": 732
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 2,
+      "visible": true
+    },
+    {
+      "path": "div.BDEI9.SHHaAe.vYJrSe > div.Ha17qf > div.Or16q > div.NQ84Xd > div.mZyBv > c-wiz > div.gEc4r",
+      "tag": "div",
+      "id": "",
+      "className": "gEc4r",
+      "role": "",
+      "ariaLabel": "",
+      "text": "",
+      "rect": {
+        "x": 536,
+        "y": 296,
+        "width": 368,
+        "height": 24,
+        "top": 296,
+        "bottom": 320
+      },
+      "style": {
+        "display": "flex",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 1,
+      "visible": true
+    },
+    {
+      "path": "body > div.BDEI9.SHHaAe.vYJrSe > div.Ha17qf > div.Or16q > div.NQ84Xd > div.mZyBv > div.qtaP8b",
+      "tag": "div",
+      "id": "",
+      "className": "qtaP8b",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Sign in with your Google Account. This account will be available to other Google apps in the browser. Email or phone Forgot email? Not your computer? Use a priv",
+      "rect": {
+        "x": 536,
+        "y": 320,
+        "width": 368,
+        "height": 412,
+        "top": 320,
+        "bottom": 732
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 2,
+      "visible": true
+    },
+    {
+      "path": "div.BDEI9.SHHaAe.vYJrSe > div.Ha17qf > div.Or16q > div.NQ84Xd > div.mZyBv > div.qtaP8b > div",
+      "tag": "div",
+      "id": "",
+      "className": "",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Sign in with your Google Account. This account will be available to other Google apps in the browser.",
+      "rect": {
+        "x": 536,
+        "y": 320,
+        "width": 368,
+        "height": 104,
+        "top": 320,
+        "bottom": 424
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 1,
+      "visible": true
+    },
+    {
+      "path": "div.Ha17qf > div.Or16q > div.NQ84Xd > div.mZyBv > div.qtaP8b > div > div.aMfydd",
+      "tag": "div",
+      "id": "",
+      "className": "aMfydd",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Sign in with your Google Account. This account will be available to other Google apps in the browser.",
+      "rect": {
+        "x": 536,
+        "y": 320,
+        "width": 368,
+        "height": 104,
+        "top": 320,
+        "bottom": 424
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 2,
+      "visible": true
+    },
+    {
+      "path": "div.BDEI9.SHHaAe.vYJrSe > div.Ha17qf > div.Or16q > div.NQ84Xd > div.mZyBv > div.qtaP8b > div.EQIoSc",
+      "tag": "div",
+      "id": "",
+      "className": "EQIoSc",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Email or phone Forgot email? Not your computer? Use a private browsing window to sign in. Learn more about using Guest mode Next Create account",
+      "rect": {
+        "x": 536,
+        "y": 424,
+        "width": 368,
+        "height": 308,
+        "top": 424,
+        "bottom": 732
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 1,
+      "visible": true
+    },
+    {
+      "path": "div.Ha17qf > div.Or16q > div.NQ84Xd > div.mZyBv > div.qtaP8b > div.EQIoSc > div.Otrqwd",
+      "tag": "div",
+      "id": "",
+      "className": "Otrqwd",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Email or phone Forgot email? Not your computer? Use a private browsing window to sign in. Learn more about using Guest mode Next Create account",
+      "rect": {
+        "x": 536,
+        "y": 424,
+        "width": 368,
+        "height": 308,
+        "top": 424,
+        "bottom": 732
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 1,
+      "visible": true
+    },
+    {
+      "path": "div.NQ84Xd > div.mZyBv > div.qtaP8b > div.EQIoSc > div.Otrqwd > form.dWbYgb > div.iEhbme",
+      "tag": "div",
+      "id": "",
+      "className": "iEhbme",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Email or phone Forgot email?",
+      "rect": {
+        "x": 536,
+        "y": 424,
+        "width": 368,
+        "height": 120,
+        "top": 424,
+        "bottom": 544
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "24px 0px 0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 1,
+      "visible": true
+    },
+    {
+      "path": "div.qtaP8b > div.EQIoSc > div.Otrqwd > form.dWbYgb > div.iEhbme > section.aN1Vld > div.yOnVIb",
+      "tag": "div",
+      "id": "",
+      "className": "yOnVIb",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Email or phone Forgot email?",
+      "rect": {
+        "x": 512,
+        "y": 456,
+        "width": 416,
+        "height": 88,
+        "top": 456,
+        "bottom": 544
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "0px 24px",
+        "margin": "0px -24px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 11,
+      "visible": true
+    },
+    {
+      "path": "div.mZyBv > div.qtaP8b > div.EQIoSc > div.Otrqwd > form.dWbYgb > div.iEhbme > section.aN1Vld",
+      "tag": "section",
+      "id": "",
+      "className": "aN1Vld ",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Email or phone Forgot email?",
+      "rect": {
+        "x": 536,
+        "y": 456,
+        "width": 368,
+        "height": 88,
+        "top": 456,
+        "bottom": 544
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 1,
+      "visible": true
+    },
+    {
+      "path": "div.EQIoSc > div.Otrqwd > form.dWbYgb > div.iEhbme > section.aN1Vld > div.yOnVIb > div.Fu5aXd",
+      "tag": "div",
+      "id": "",
+      "className": "Fu5aXd",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Email or phone",
+      "rect": {
+        "x": 536,
+        "y": 456,
+        "width": 368,
+        "height": 56,
+        "top": 456,
+        "bottom": 512
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 3,
+      "visible": true
+    },
+    {
+      "path": "div.Otrqwd > form.dWbYgb > div.iEhbme > section.aN1Vld > div.yOnVIb > div.Fu5aXd > div.Flfooc",
+      "tag": "div",
+      "id": "",
+      "className": "Flfooc",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Email or phone",
+      "rect": {
+        "x": 536,
+        "y": 456,
+        "width": 368,
+        "height": 56,
+        "top": 456,
+        "bottom": 512
+      },
+      "style": {
+        "display": "block",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 1,
+      "visible": true
+    },
+    {
+      "path": "form.dWbYgb > div.iEhbme > section.aN1Vld > div.yOnVIb > div.Fu5aXd > div.Flfooc > div.TRuRhd.YKooDc",
+      "tag": "div",
+      "id": "",
+      "className": "TRuRhd  YKooDc",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Email or phone",
+      "rect": {
+        "x": 536,
+        "y": 456,
+        "width": 368,
+        "height": 56,
+        "top": 456,
+        "bottom": 512
+      },
+      "style": {
+        "display": "block",
+        "position": "relative",
+        "padding": "0px",
+        "margin": "8px 0px 0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 1,
+      "visible": true
+    },
+    {
+      "path": "div.iEhbme > section.aN1Vld > div.yOnVIb > div.Fu5aXd > div.Flfooc > div.TRuRhd.YKooDc > div.fjpXlc",
+      "tag": "div",
+      "id": "",
+      "className": "fjpXlc",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Email or phone",
+      "rect": {
+        "x": 536,
+        "y": 456,
+        "width": 368,
+        "height": 56,
+        "top": 456,
+        "bottom": 512
+      },
+      "style": {
+        "display": "flex",
+        "position": "static",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "none",
+        "boxSizing": "border-box"
+      },
+      "childCount": 1,
+      "visible": true
+    },
+    {
+      "path": "div.yOnVIb > div.Fu5aXd > div.Flfooc > div.TRuRhd.YKooDc > div.fjpXlc > label.dXXNOd > div.nWPx2e",
+      "tag": "div",
+      "id": "",
+      "className": "nWPx2e",
+      "role": "",
+      "ariaLabel": "",
+      "text": "Email or phone",
+      "rect": {
+        "x": 536,
+        "y": 456,
+        "width": 368,
+        "height": 56,
+        "top": 456,
+        "bottom": 512
+      },
+      "style": {
+        "display": "flex",
+        "position": "absolute",
+        "padding": "0px",
+        "margin": "0px",
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "zIndex": "auto",
+        "maxWidth": "100%",
+        "boxSizing": "border-box"
+      },
+      "childCount": 3,
+      "visible": true
+    }
+  ]
+}
